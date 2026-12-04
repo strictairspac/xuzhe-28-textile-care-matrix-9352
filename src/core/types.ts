@@ -16,4 +16,41 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+
+export type ClaimRoute = '机洗' | '送外养护'
+export type ClaimItem = { id: string; name: string; route: ClaimRoute; note: string }
+export type ClaimSlip = { id: string; code: string; customer: string; at: string; items: ClaimItem[] }
+export type CabinetEventKind = 'return' | 'loss'
+export type CabinetEvent = {
+  id: string
+  slipId: string
+  itemId: string
+  kind: CabinetEventKind
+  occurredAt: string
+  recordedAt: string
+  note: string
+}
+export type ReceiptLine = { itemId: string; name: string; route: ClaimRoute }
+export type ClaimReceipt = {
+  id: string
+  code: string
+  attemptId: string
+  slipId: string
+  mode: 'whole' | 'partial'
+  at: string
+  lines: ReceiptLine[]
+  status: 'issued' | 'corrected'
+  correctionAt?: string
+  correctionNote?: string
+}
+export type ClaimAttempt = {
+  id: string
+  slipId: string
+  mode: 'whole' | 'partial'
+  scope: string
+  at: string
+  itemIds: string[]
+  receiptId?: string
+}
+export type ClaimBook = { slips: ClaimSlip[]; events: CabinetEvent[]; receipts: ClaimReceipt[]; attempts: ClaimAttempt[] }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role; claims: ClaimBook }

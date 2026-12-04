@@ -36,3 +36,27 @@
 .plot-diagram polyline { stroke: var(--accent); stroke-width: 2.5px; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plot-diagram polyline[data-tone=neutral] { stroke: var(--muted); stroke-dasharray: 6 5; }
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
+
+/* 领回单按件登记与签领 */
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tab { padding: 8px 14px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); }
+.tab.active { background: var(--panel-strong); color: var(--fg); border-color: var(--accent); font-weight: 600; }
+.claim-desk { display: grid; gap: 18px; }
+.slip-list { display: grid; gap: 8px; }
+.cabinet-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); }
+.cabinet-card { border: 1px solid var(--line); background: var(--bg); padding: 13px 15px; display: grid; gap: 6px; }
+.cabinet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.cabinet-meta { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.cabinet-late { margin: 0; font-size: 12px; color: var(--warn); background: color-mix(in oklch,var(--warn) 12%,var(--panel)); padding: 6px 8px; border-left: 3px solid var(--warn); }
+.cabinet-form { display: grid; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.cabinet-form .action-row { margin-top: 0; }
+.claim-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
+.claim-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--line); padding: 8px 11px; background: var(--bg); }
+.check-line { display: flex; align-items: center; gap: 8px; }
+.check-line small { color: var(--muted); }
+.receipt-list { display: grid; gap: 12px; }
+.receipt-card { border: 1px solid var(--line); background: var(--bg); padding: 13px 15px; display: grid; gap: 7px; }
+.receipt-head { display: flex; justify-content: space-between; align-items: baseline; }
+.receipt-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.receipt-lines small { margin-left: 8px; color: var(--muted); }
+.receipt-card > small { color: var(--muted); }
